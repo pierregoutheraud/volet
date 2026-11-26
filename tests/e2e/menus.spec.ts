@@ -144,7 +144,7 @@ test('pins can be renamed and folders created from menus', async ({ worker, wind
   await expect(visiblePage(panel).getByRole('button', { name: 'New folder', exact: true })).toBeVisible();
 });
 
-test('"New folder" on a folder adds one at the top of the Space; on a tab, puts the tab in it', async ({
+test('"New folder" on a folder adds one at the top of the Space; on a tab or a pin, puts it in it', async ({
   worker,
   windowId,
   panel,
@@ -177,6 +177,20 @@ test('"New folder" on a folder adds one at the top of the Space; on a tab, puts 
   expect(space.children!.at(-1)!.children!.map((c) => c.title)).toEqual(['Loose']);
   // The tab stays open, now as the folder's pin.
   await expect(visiblePage(panel).getByRole('button', { name: 'Unpin', exact: true })).toHaveCount(1);
+
+  // A pin goes into its new folder too, made where the pin was: here, inside the pin's own folder.
+  await visiblePage(panel).getByRole('button', { name: 'Loose', exact: true }).click({ button: 'right' });
+  await menuItem(panel, 'New folder').click();
+  await expect(folderName).toBeFocused();
+  await panel.keyboard.type('Reading');
+  await panel.keyboard.press('Enter');
+  const nested = async () => {
+    const space = (await bookmarkTree(worker)).children!.find((c) => c.title === 'Volet 1 (right-click to rename)')!;
+    return space.children!.map((c) => [c.title, c.children?.map((child) => [child.title, child.children?.map((p) => p.title)])]);
+  };
+  await expect
+    .poll(nested)
+    .toEqual([['Inbox', []], ['Docs', []], ['New folder', [['Reading', ['Loose']]]]]);
 });
 
 test('a row keeps its hover look while its menu is open', async ({ worker, panel }) => {
