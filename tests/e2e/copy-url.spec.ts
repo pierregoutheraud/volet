@@ -13,9 +13,9 @@ const pressCopy = (worker: Worker, windowId: number) => worker.evaluate(async (i
 const focusPanel = (panel: Page, focused: boolean) => panel.evaluate((value) => { document.hasFocus = () => value; }, focused);
 
 test.beforeEach(async ({ context }) => {
-  // Chrome lets the focused page write the clipboard (Volet asks for no clipboard permission); headless Chromium only
-  // does once told. Reading it back needs the read permission.
-  await context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: 'https://copy.test' });
+  // The page writes the link through Volet's own clipboardWrite permission: the site is granted no write permission,
+  // as a shortcut gives the page no user activation and Chrome would ask the user. Reading it back needs the read one.
+  await context.grantPermissions(['clipboard-read'], { origin: 'https://copy.test' });
   await context.route('https://copy.test/**', (route) =>
     route.fulfill({ contentType: 'text/html', body: '<title>Article</title><body>Article</body>' }));
 });

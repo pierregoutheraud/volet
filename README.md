@@ -75,7 +75,7 @@ the preview is open.
 - The palette can't appear on Chrome's own pages (`chrome://`, the new tab page, the Web Store); there it opens in the
   sidebar instead. So it does from the sidebar's search button when Volet's website access is withheld.
 - Copying the current tab's link does nothing on Chrome's own pages or with the keyboard in the address bar (Volet
-  writes the clipboard from the page or the sidebar, whichever has the keyboard, and asks for no clipboard permission).
+  writes the clipboard from the page or the sidebar, whichever has the keyboard).
 - The recent tab switcher cannot overlay Chrome pages or the Web Store: its shortcut switches directly to the previous
   tab there. Holding the modifier to choose needs focus in a website (any of its frames) or the Volet panel: with focus
   in the address bar or elsewhere in Chrome's own interface, a press switches straight to the previous tab.

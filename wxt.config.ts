@@ -43,6 +43,9 @@ export default defineConfig({
       'search',
       'activeTab',
       'scripting',
+      // The copy shortcut writes the link from the page (`entrypoints/copy-url.ts`). A browser shortcut gives the page
+      // no user activation, so without this Chrome asks every website for its own clipboard permission.
+      'clipboardWrite',
     ],
     // The recent tab switcher (on while one of its shortcuts is assigned) listens on websites for the shortcut's modifier
     // being let go, and captures local page previews as tabs are used. Search opened from the panel shows over the page.

@@ -1,6 +1,7 @@
 /**
- * The copy shortcut (`copy-url`): the worker can't write to the clipboard, and Volet asks for no clipboard permission,
- * so whatever has the keyboard writes it: the window's Volet panel, or else the page in front.
+ * The copy shortcut (`copy-url`): the worker can't write to the clipboard, so whatever has the keyboard writes it: the
+ * window's Volet panel, or else the page in front (through Volet's `clipboardWrite` permission, as a browser shortcut
+ * gives the page no user activation).
  */
 
 /** The worker's message to the window's Volet panel: copy `url` if you have the keyboard. */

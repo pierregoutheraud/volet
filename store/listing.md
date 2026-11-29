@@ -157,6 +157,12 @@ When the user presses the search shortcut, the search palette opens over the pag
 Injects the search palette into the current page when the user presses its shortcut or the search button in Volet's side panel, and a small script that copies the page's link when the user presses the copy shortcut. Registers the recent tab switcher's small listener on websites (in their frames too, where the keyboard focus may be) for its shortcut's modifier being released, and adds the switcher's overlay to a page the first time the user presses its shortcut there. All scripts are part of the extension package; no remote code.
 ```
 
+`clipboardWrite`
+
+```
+When the user presses the copy shortcut, the current tab's link is written to the clipboard. A keyboard shortcut is not a click on the page, so without this permission Chrome would ask the user on every website before letting the copy through. Volet only writes the link the user asked for, and never reads the clipboard.
+```
+
 **Host permissions**: `<all_urls>`, for the recent tab switcher (on by default; removing both of its shortcuts turns it off) and for the search palette opened from the side panel. Chrome shows
 it at install ("Read and change all your data on all websites") and puts the item through a closer review.
 

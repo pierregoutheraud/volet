@@ -102,10 +102,11 @@ Three layers, each with a single job. Dependencies point downward only.
   The page takes a `WelcomeClient` (`state/welcome.svelte.ts`; `pnpm proto`'s `/welcome.html` has a fake one). The
   e2e build doesn't open it on install: every test installs anew, and the tab would show in every strip they check.
 - **Copy the current tab's link** (`copy-url`, unassigned: Chrome's four suggestions are taken): the worker can't write
-  the clipboard and Volet asks for no clipboard permission, so whatever has the keyboard writes it
-  (`engine/copy-url.ts`): the window's panel when it has it (`answerCopyRequests`, like `panelHasFocus`), else the page,
+  the clipboard, so whatever has the keyboard writes it (`engine/copy-url.ts`): the window's panel when it has it (`answerCopyRequests`, like `panelHasFocus`), else the page,
   through a small script the worker adds to it (`entrypoints/copy-url.ts`), which says so at its top (`PageToast`,
-  `ToastState`; the panel shows the same `Toast` pill, `PanelToast`). Nothing on Chrome's own pages.
+  `ToastState`; the panel shows the same `Toast` pill, `PanelToast`). Nothing on Chrome's own pages. A browser shortcut
+  gives the page no user activation, so the page writes through Volet's `clipboardWrite` permission: without it,
+  Chrome asks every website for its own clipboard permission (the e2e test grants the site none, to keep it so).
 - **Search** (`entrypoints/palette.ts`, `ui/palette/`): one Search, over the page in front. Added to a page, it sets
   itself up once; the shortcut then toggles it (`palette:toggle`) and the panel connects to it. Chrome can't move the
   keyboard from the side panel to the page, so when the panel opens Search (its button, ⌘K, "/", or the shortcut
